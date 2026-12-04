@@ -14,7 +14,7 @@ from flask import (
 )
 from werkzeug.utils import secure_filename
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 app.secret_key = os.environ.get("SECRET_KEY", "clinic_secret_key_change_me")
 
 DB_NAME = os.environ.get("DB_NAME", "clinic_database.db")
