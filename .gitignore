@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+clinic_database.db
+static/uploads/*
+!static/uploads/.gitkeep
