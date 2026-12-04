@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t.nav_prescriptions }}</h1>
+  <button class="btn" onclick="openRxModal()">+ {{ t.add }}</button>
+</div>
+
+<div class="card">
+  <form class="search-bar" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="{{ t.col_patient }} / {{ t.col_doctor }} / {{ t.col_diagnosis }}" style="flex:1; min-width:220px;">
+    <button type="submit" class="btn">{{ t.search }}</button>
+  </form>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>{{ t.col_id }}</th><th>{{ t.col_patient }}</th><th>{{ t.col_doctor }}</th><th>{{ t.col_diagnosis }}</th><th>{{ t.col_medicines }}</th><th>{{ t.col_date }}</th><th>{{ t.actions }}</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td><td>{{ r.patient_name }}</td><td>{{ r.doctor_name }}</td><td>{{ r.diagnosis }}</td>
+        <td style="white-space:pre-line;">{{ r.medicines }}</td><td>{{ r.date }}</td>
+        <td>
+          <a href="{{ url_for('print_prescription', rx_id=r.id) }}" target="_blank" class="btn btn-success btn-sm">{{ t.print }}</a>
+          <button class="btn btn-alt btn-sm" onclick="editRx('{{ r.id }}','{{ r.patient_id }}','{{ r.doctor_id }}','{{ r.diagnosis|e }}',`{{ r.medicines|e }}`,'{{ r.notes|e }}')">{{ t.edit }}</button>
+          <form method="post" action="{{ url_for('delete_prescription', rx_id=r.id) }}" style="display:inline;" onsubmit="return confirm('{{ t.confirm_del }}')">
+            <button class="btn btn-danger btn-sm">{{ t.delete }}</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">{{ t.no_data }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-backdrop" id="rxModal">
+  <div class="modal">
+    <h2>{{ t.nav_prescriptions }}</h2>
+    <form method="post" class="form-grid">
+      <input type="hidden" name="id" id="rx_id">
+      <select name="patient_id" id="rx_pat" required>{% for p in patients %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+      <select name="doctor_id" id="rx_doc" required>{% for d in doctors %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select>
+      <input type="text" name="diagnosis" id="rx_diag" placeholder="{{ t.col_diagnosis }}" required>
+      <textarea name="medicines" id="rx_meds" rows="4" placeholder="{{ t.col_medicines }}" required></textarea>
+      <input type="text" name="notes" id="rx_notes" placeholder="{{ t.col_notes }}">
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button type="submit" class="btn" style="flex:1;">{{ t.save }}</button>
+        <button type="button" class="btn btn-alt" onclick="closeModal('rxModal')">✕</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openRxModal() {
+  document.getElementById('rx_id').value = '';
+  document.getElementById('rx_diag').value = '';
+  document.getElementById('rx_meds').value = '';
+  document.getElementById('rx_notes').value = '';
+  openModal('rxModal');
+}
+function editRx(id, pid, did, diag, meds, notes) {
+  document.getElementById('rx_id').value = id;
+  document.getElementById('rx_pat').value = pid;
+  document.getElementById('rx_doc').value = did;
+  document.getElementById('rx_diag').value = diag;
+  document.getElementById('rx_meds').value = meds;
+  document.getElementById('rx_notes').value = notes;
+  openModal('rxModal');
+}
+</script>
+{% endblock %}

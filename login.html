@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ t.app_title }}</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #0f172a; color: #f8fafc; padding: 16px;
+    }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 20px;
+      padding: 32px; width: 100%; max-width: 420px; text-align: center;
+    }
+    h1 { color: #0ea5e9; margin: 0 0 8px; font-size: 26px; }
+    p { color: #94a3b8; margin: 0 0 24px; font-size: 14px; }
+    input {
+      width: 100%; padding: 12px 14px; margin-bottom: 14px; border-radius: 10px;
+      border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 15px;
+    }
+    button {
+      width: 100%; padding: 13px; border: none; border-radius: 10px; background: #0ea5e9;
+      color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .lang { display: inline-block; margin-bottom: 14px; color: #38bdf8; text-decoration: none; font-size: 14px; font-weight: 700; }
+    .err { background: #7f1d1d; color: #fecaca; padding: 10px; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a href="{{ url_for('toggle_lang') }}" class="lang">{{ t.lang_toggle }}</a>
+    <h1>{{ t.sidebar_title }}</h1>
+    <p>{{ t.login_sub }}</p>
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}<div class="err">{{ msgs[0] }}</div>{% endif %}
+    {% endwith %}
+    <form method="post">
+      <input type="text" name="username" placeholder="{{ t.username }}" required>
+      <input type="password" name="password" placeholder="{{ t.password }}" required>
+      <button type="submit">{{ t.login_btn }}</button>
+    </form>
+    <p style="margin-top:18px; margin-bottom:0; font-size:12px;">{{ t.default_creds }}</p>
+  </div>
+</body>
+</html>

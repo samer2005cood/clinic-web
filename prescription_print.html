@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ t.rx_title }} #{{ rx.id }}</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f8fafc; color: #0f172a; padding: 24px; }
+    .sheet { max-width: 720px; margin: auto; background: #fff; border: 2px solid #0ea5e9; border-radius: 14px; padding: 28px; }
+    .head { display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; }
+    .title { font-size: 22px; font-weight: 800; color: #0284c7; }
+    .meta { line-height: 1.9; margin-bottom: 18px; font-size: 15px; }
+    .rx { background: #f1f5f9; border-radius: 10px; padding: 18px; line-height: 1.8; white-space: pre-line; font-size: 16px; }
+    .rx-h { font-size: 22px; font-weight: 800; color: #0284c7; margin-bottom: 8px; }
+    .foot { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; color: #475569; font-size: 14px; }
+    .btn { padding: 10px 18px; background: #0284c7; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    @media print { body { background: #fff; padding: 0; } .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="head">
+      <div class="title">{{ t.app_title }}</div>
+      <div>#{{ rx.id }} | {{ rx.date }}</div>
+    </div>
+    <div class="meta">
+      <div><strong>{{ t.col_patient }}:</strong> {{ rx.patient_name }}</div>
+      <div><strong>{{ t.col_doctor }}:</strong> {{ rx.doctor_name }} {% if rx.doctor_specialty %}({{ rx.doctor_specialty }}){% endif %}</div>
+      <div><strong>{{ t.col_diagnosis }}:</strong> {{ rx.diagnosis }}</div>
+    </div>
+    <div class="rx">
+      <div class="rx-h">Rx</div>
+      {{ rx.medicines }}
+    </div>
+    <div class="foot">
+      <div><strong>{{ t.col_notes }}:</strong> {{ rx.notes or '-' }}</div>
+      <button class="btn no-print" onclick="window.print()">{{ t.print }}</button>
+    </div>
+  </div>
+</body>
+</html>

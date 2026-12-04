@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t.nav_users }}</h1>
+  <button class="btn" onclick="openModal('usrModal')">+ {{ t.add }}</button>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>{{ t.col_id }}</th><th>{{ t.username }}</th><th>{{ t.col_role }}</th><th>{{ t.actions }}</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td><td>{{ r.username }}</td><td>{{ r.role }}</td>
+        <td>
+          {% if r.username != 'admin' %}
+          <form method="post" action="{{ url_for('delete_user', uid=r.id) }}" onsubmit="return confirm('{{ t.confirm_del }}')">
+            <button class="btn btn-danger btn-sm">{{ t.delete }}</button>
+          </form>
+          {% else %}-{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-backdrop" id="usrModal">
+  <div class="modal">
+    <h2>{{ t.nav_users }}</h2>
+    <form method="post" class="form-grid">
+      <input type="text" name="username" placeholder="{{ t.username }}" required>
+      <input type="password" name="password" placeholder="{{ t.password }}" required>
+      <select name="role"><option value="Admin">Admin</option><option value="Doctor">Doctor</option><option value="Receptionist">Receptionist</option></select>
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button type="submit" class="btn" style="flex:1;">{{ t.save }}</button>
+        <button type="button" class="btn btn-alt" onclick="closeModal('usrModal')">✕</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

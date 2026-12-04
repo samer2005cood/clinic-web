@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t.nav_patients }}</h1>
+  <button class="btn" onclick="openPatModal()">+ {{ t.add }}</button>
+</div>
+
+<div class="card">
+  <form class="search-bar" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="{{ t.col_name }} / {{ t.col_phone }}" style="flex:1; min-width:220px;">
+    <button type="submit" class="btn">{{ t.search }}</button>
+  </form>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>{{ t.col_id }}</th><th>{{ t.col_name }}</th><th>{{ t.col_age }}</th><th>{{ t.col_gender }}</th><th>{{ t.col_phone }}</th><th>{{ t.col_address }}</th><th>{{ t.actions }}</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td><td>{{ r.name }}</td><td>{{ r.age }}</td><td>{{ r.gender }}</td><td>{{ r.phone }}</td><td>{{ r.address }}</td>
+        <td>
+          <button class="btn btn-alt btn-sm" onclick="editPat('{{ r.id }}','{{ r.name|e }}','{{ r.age }}','{{ r.gender|e }}','{{ r.phone|e }}','{{ r.address|e }}')">{{ t.edit }}</button>
+          <form method="post" action="{{ url_for('delete_patient', pid=r.id) }}" style="display:inline;" onsubmit="return confirm('{{ t.confirm_del }}')">
+            <button class="btn btn-danger btn-sm">{{ t.delete }}</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">{{ t.no_data }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-backdrop" id="patModal">
+  <div class="modal">
+    <h2>{{ t.nav_patients }}</h2>
+    <form method="post" class="form-grid">
+      <input type="hidden" name="id" id="pat_id">
+      <input type="text" name="name" id="pat_name" placeholder="{{ t.col_name }}" required>
+      <input type="number" name="age" id="pat_age" placeholder="{{ t.col_age }}">
+      <select name="gender" id="pat_gender"><option value="{{ t.male }}">{{ t.male }}</option><option value="{{ t.female }}">{{ t.female }}</option></select>
+      <input type="text" name="phone" id="pat_phone" placeholder="{{ t.col_phone }}">
+      <input type="text" name="address" id="pat_address" placeholder="{{ t.col_address }}">
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button type="submit" class="btn" style="flex:1;">{{ t.save }}</button>
+        <button type="button" class="btn btn-alt" onclick="closeModal('patModal')">✕</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openPatModal() {
+  document.getElementById('pat_id').value = '';
+  document.getElementById('pat_name').value = '';
+  document.getElementById('pat_age').value = '';
+  document.getElementById('pat_phone').value = '';
+  document.getElementById('pat_address').value = '';
+  openModal('patModal');
+}
+function editPat(id, name, age, gender, phone, addr) {
+  document.getElementById('pat_id').value = id;
+  document.getElementById('pat_name').value = name;
+  document.getElementById('pat_age').value = age;
+  document.getElementById('pat_gender').value = gender;
+  document.getElementById('pat_phone').value = phone;
+  document.getElementById('pat_address').value = addr;
+  openModal('patModal');
+}
+</script>
+{% endblock %}

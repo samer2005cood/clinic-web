@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t.nav_dashboard }}</h1>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <a href="{{ url_for('patients') }}" class="btn">+ {{ t.nav_patients }}</a>
+    <a href="{{ url_for('appointments') }}" class="btn btn-success">+ {{ t.nav_appointments }}</a>
+    <a href="{{ url_for('prescriptions') }}" class="btn btn-alt">+ {{ t.nav_prescriptions }}</a>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-title">{{ t.stat_patients }}</div><div class="stat-val">{{ stats.patients }}</div></div>
+  <div class="stat-card" style="border-top-color: var(--success);"><div class="stat-title">{{ t.stat_doctors }}</div><div class="stat-val">{{ stats.doctors }}</div></div>
+  <div class="stat-card" style="border-top-color: var(--warning);"><div class="stat-title">{{ t.stat_appointments }}</div><div class="stat-val">{{ stats.appointments }}</div></div>
+  <div class="stat-card" style="border-top-color: #8b5cf6;"><div class="stat-title">{{ t.stat_prescriptions }}</div><div class="stat-val">{{ stats.prescriptions }}</div></div>
+  <div class="stat-card" style="border-top-color: #ec4899;"><div class="stat-title">{{ t.stat_revenue }}</div><div class="stat-val">{{ "%.0f"|format(stats.revenue) }} {{ t.currency }}</div></div>
+</div>
+
+<div class="card">
+  <h2 style="font-size:18px; margin-bottom:14px;">{{ t.today_appointments }}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t.col_id }}</th><th>{{ t.col_patient }}</th><th>{{ t.col_doctor }}</th><th>{{ t.col_date }}</th><th>{{ t.col_time }}</th><th>{{ t.col_status }}</th></tr></thead>
+      <tbody>
+        {% for r in appointments %}
+        <tr><td>{{ r.id }}</td><td>{{ r.patient_name }}</td><td>{{ r.doctor_name }}</td><td>{{ r.date }}</td><td>{{ r.time }}</td><td>{{ r.status }}</td></tr>
+        {% else %}
+        <tr><td colspan="6">{{ t.no_data }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

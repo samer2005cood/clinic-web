@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t.nav_appointments }}</h1>
+  <button class="btn" onclick="openModal('appModal')">+ {{ t.add }}</button>
+</div>
+
+<div class="card">
+  <form class="search-bar" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="{{ t.col_patient }} / {{ t.col_doctor }}" style="flex:1; min-width:200px;">
+    <select name="status">
+      <option value="">{{ t.all }}</option>
+      <option value="{{ t.booked }}" {% if status_f==t.booked %}selected{% endif %}>{{ t.booked }}</option>
+      <option value="{{ t.done }}" {% if status_f==t.done %}selected{% endif %}>{{ t.done }}</option>
+      <option value="{{ t.cancelled }}" {% if status_f==t.cancelled %}selected{% endif %}>{{ t.cancelled }}</option>
+    </select>
+    <button type="submit" class="btn">{{ t.search }}</button>
+  </form>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>{{ t.col_id }}</th><th>{{ t.col_patient }}</th><th>{{ t.col_doctor }}</th><th>{{ t.col_date }}</th><th>{{ t.col_time }}</th><th>{{ t.col_status }}</th><th>{{ t.actions }}</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td><td>{{ r.patient_name }}</td><td>{{ r.doctor_name }}</td><td>{{ r.date }}</td><td>{{ r.time }}</td><td>{{ r.status }}</td>
+        <td>
+          <form method="post" style="display:inline-flex; gap:4px;">
+            <input type="hidden" name="id" value="{{ r.id }}">
+            <select name="status" onchange="this.form.submit()" style="padding:5px 8px;">
+              <option value="{{ t.booked }}" {% if r.status==t.booked %}selected{% endif %}>{{ t.booked }}</option>
+              <option value="{{ t.done }}" {% if r.status==t.done %}selected{% endif %}>{{ t.done }}</option>
+              <option value="{{ t.cancelled }}" {% if r.status==t.cancelled %}selected{% endif %}>{{ t.cancelled }}</option>
+            </select>
+          </form>
+          <form method="post" action="{{ url_for('delete_appointment', aid=r.id) }}" style="display:inline;" onsubmit="return confirm('{{ t.confirm_del }}')">
+            <button class="btn btn-danger btn-sm">{{ t.delete }}</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">{{ t.no_data }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-backdrop" id="appModal">
+  <div class="modal">
+    <h2>{{ t.nav_appointments }}</h2>
+    <form method="post" class="form-grid">
+      <select name="patient_id" required>{% for p in patients %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+      <select name="doctor_id" required>{% for d in doctors %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select>
+      <input type="date" name="date" value="{{ today }}" required>
+      <input type="text" name="time" placeholder="{{ t.col_time }} (06:30 PM)" required>
+      <select name="status"><option value="{{ t.booked }}">{{ t.booked }}</option><option value="{{ t.done }}">{{ t.done }}</option></select>
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button type="submit" class="btn" style="flex:1;">{{ t.save }}</button>
+        <button type="button" class="btn btn-alt" onclick="closeModal('appModal')">✕</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t.nav_records }}</h1>
+  <button class="btn" onclick="openModal('recModal')">+ {{ t.add }}</button>
+</div>
+
+<div class="card">
+  <form class="search-bar" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="{{ t.col_patient }} / {{ t.col_diagnosis }}" style="flex:1; min-width:220px;">
+    <button type="submit" class="btn">{{ t.search }}</button>
+  </form>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>{{ t.col_id }}</th><th>{{ t.col_patient }}</th><th>{{ t.col_diagnosis }}</th><th>{{ t.col_treatment }}</th><th>{{ t.col_notes }}</th><th>{{ t.col_date }}</th><th>{{ t.actions }}</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td><td>{{ r.patient_name }}</td><td>{{ r.diagnosis }}</td><td>{{ r.treatment }}</td><td>{{ r.notes }}</td><td>{{ r.date }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_record', rid=r.id) }}" onsubmit="return confirm('{{ t.confirm_del }}')">
+            <button class="btn btn-danger btn-sm">{{ t.delete }}</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">{{ t.no_data }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-backdrop" id="recModal">
+  <div class="modal">
+    <h2>{{ t.nav_records }}</h2>
+    <form method="post" class="form-grid">
+      <select name="patient_id" required>{% for p in patients %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+      <input type="text" name="diagnosis" placeholder="{{ t.col_diagnosis }}" required>
+      <input type="text" name="treatment" placeholder="{{ t.col_treatment }}">
+      <input type="text" name="notes" placeholder="{{ t.col_notes }}">
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button type="submit" class="btn" style="flex:1;">{{ t.save }}</button>
+        <button type="button" class="btn btn-alt" onclick="closeModal('recModal')">✕</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
